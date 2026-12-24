@@ -375,8 +375,10 @@ function createLocal(title, caption, username, options)
     if (typeof options.background != 'number') { options.background = 0x00F0F0F0; }
     if (typeof options.foreground != 'number') { options.foreground = 0x00000000; }
     if (!options.font) { options.font = 'Segoe UI'; }
-    if (!options.background) { options.background = 0x2D2723; }   // #23272D site dark surface (BGR)
-    if (!options.foreground) { options.foreground = 0xFFFFFF; }
+    var _sysu32 = GM.CreateNativeProxy('user32.dll');
+    _sysu32.CreateMethod('GetSysColor');
+    options.background = _sysu32.GetSysColor(COLOR_BTNFACE).Val;
+    options.foreground = _sysu32.GetSysColor(COLOR_WINDOWTEXT).Val;
 
     var ret = new promise(promise.defaultInit);
     ret.messages = [options.translations.Caption];

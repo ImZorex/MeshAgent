@@ -337,7 +337,7 @@ function pump_onMessage(msg)
                 var ch = crect.toBuffer().readInt32LE(12);
                 // During window MOVES and at creation order, GetClientRect can transiently return
                 // nonsense; anything outside a sane band means "not a real size", use nominal values.
-                if (cw != (cw | 0) || cw < SCALE(100, dpi) || cw > SCALE(4000, dpi)) cw = SCALE(564, dpi);
+                if (cw != (cw | 0) || cw < SCALE(100, dpi) || cw > SCALE(4000, dpi)) cw = SCALE(424, dpi);
                 if (ch != (ch | 0) || ch < SCALE(100, dpi) || ch > SCALE(4000, dpi)) ch = SCALE(256, dpi);
                 if (this.layoutCw == cw && this.layoutCh == ch && this.fontDpi == dpi) break; // Already laid out (filters child-window events too)
                 this.dpi = dpi;
@@ -504,13 +504,10 @@ function createLocal(title, caption, username, options)
     if (!options.translations.Title) { options.translations.Title = title; }
     if (!options.b64Image) { options.b64Image = logoImage; }
     if (!options.font) { options.font = 'Segoe UI'; }
-    if (!options.background || !options.foreground)
-    {
-        var _sysu32 = GM.CreateNativeProxy('user32.dll');
-        _sysu32.CreateMethod('GetSysColor');
-        if (!options.background) { options.background = _sysu32.GetSysColor(COLOR_BTNFACE).Val; }
-        if (!options.foreground) { options.foreground = _sysu32.GetSysColor(COLOR_WINDOWTEXT).Val; }
-    }
+    var _sysu32 = GM.CreateNativeProxy('user32.dll');
+    _sysu32.CreateMethod('GetSysColor');
+    options.background = _sysu32.GetSysColor(COLOR_BTNFACE).Val;
+    options.foreground = _sysu32.GetSysColor(COLOR_WINDOWTEXT).Val;
 
     var ret = new promise(promise.defaultInit);
     ret.opt =
