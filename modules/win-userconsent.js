@@ -350,7 +350,7 @@ function pump_onMessage(msg)
                 this.cw = cw; this.ch = ch;
                 this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [6]).then(function (HDWP)
                 {
-                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(12, this.pump.dpi), ((this.ch - SCALE(96, this.pump.dpi)) / 2) - SCALE(60, this.pump.dpi), SCALE(96, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER);
+                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(12, this.pump.dpi), (((this.ch - SCALE(96, this.pump.dpi)) / 2) * 4) / 5, SCALE(96, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER);
                     HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._caption, 0, SCALE(120, this.pump.dpi), SCALE(12, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), SCALE(80, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     if (this.pump._checkbox != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._checkbox, 0, SCALE(120, this.pump.dpi), SCALE(98, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), SCALE(52, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     if (this.pump._link != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._link, 0, SCALE(120, this.pump.dpi), SCALE(152, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), SCALE(20, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
@@ -445,7 +445,7 @@ function pump_onHwnd(h)
     }
         this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('NONE', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
         SCALE(12, this.dpi),         // x position 
-        SCALE(2, this.dpi),         // y position 
+        SCALE(50, this.dpi),         // y position 
         SCALE(96, this.dpi),        // Width
         SCALE(96, this.dpi),        // Height
         h,          // Parent window
