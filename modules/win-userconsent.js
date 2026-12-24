@@ -133,6 +133,9 @@ const ES_WANTRETURN = 0x1000;
 const STM_SETIMAGE = 0x0172;
 const STM_GETIMAGE = 0x0173;
 const IMAGE_BITMAP = 0;
+
+// MeshCentral mesh mark in the site brand blue (--intel-blue #0068B5), palette PNG, 192x192.
+var logoImage = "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";
 const SS_BITMAP = 0x0000000E;
 
 
@@ -304,7 +307,7 @@ function pump_onMessage(msg)
                 }
             }
             break;
-        case WM_WINDOWPOSCHANGED:
+        case WM_SIZE:
             {
                 // Lay children out inside the true client area (DPI aware). Use the main window's client
                 // rect (not the message struct) since child windows fire this message too, and only mark
@@ -315,17 +318,22 @@ function pump_onMessage(msg)
                 if (sh2 != null)
                 {
                     var hmon2 = require('monitor-info')._user32.MonitorFromWindow(this._HANDLE, MONITOR_DEFAULTTOPRIMARY);
-                    var xdpi2 = GM.CreateVariable(4);
-                    var ydpi2 = GM.CreateVariable(4);
-                    sh2.GetDpiForMonitor(hmon2, 0, xdpi2, ydpi2);
-                    dpi = xdpi2.toBuffer().readUInt32LE();
+                    if (hmon2 && hmon2.Val != 0)
+                    {
+                        var xdpi2 = GM.CreateVariable(4);
+                        var ydpi2 = GM.CreateVariable(4);
+                        sh2.GetDpiForMonitor(hmon2, 0, xdpi2, ydpi2);
+                        dpi = xdpi2.toBuffer().readUInt32LE();
+                    }
                 }
                 var crect = GM.CreateVariable(16);
                 this._user32.GetClientRect(this._HANDLE, crect);
                 var cw = crect.toBuffer().readInt32LE(8);
                 var ch = crect.toBuffer().readInt32LE(12);
-                if (cw <= 0) cw = SCALE(564, dpi);   // Client rect not available yet (creation order), use nominal size
-                if (ch <= 0) ch = SCALE(256, dpi);
+                // During window MOVES and at creation order, GetClientRect can transiently return
+                // nonsense; anything outside a sane band means "not a real size", use nominal values.
+                if (cw != (cw | 0) || cw < SCALE(100, dpi) || cw > SCALE(4000, dpi)) cw = SCALE(564, dpi);
+                if (ch != (ch | 0) || ch < SCALE(100, dpi) || ch > SCALE(4000, dpi)) ch = SCALE(256, dpi);
                 if (this.layoutCw == cw && this.layoutCh == ch && this.fontDpi == dpi) break; // Already laid out (filters child-window events too)
                 this.dpi = dpi;
                 if (this.font == null || this.fontDpi != dpi)
@@ -335,11 +343,12 @@ function pump_onMessage(msg)
                     this.fontDpi = dpi;
                 }
                 this.cw = cw; this.ch = ch;
-                this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [6]).then(function (HDWP)
+                this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [7]).then(function (HDWP)
                 {
-                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._caption, 0, SCALE(15, this.pump.dpi), SCALE(12, this.pump.dpi), this.cw - SCALE(30, this.pump.dpi), SCALE(120, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    if (this.pump._checkbox != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._checkbox, 0, SCALE(15, this.pump.dpi), SCALE(140, this.pump.dpi), this.cw - SCALE(30, this.pump.dpi), SCALE(60, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    if (this.pump._link != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._link, 0, SCALE(15, this.pump.dpi), SCALE(185, this.pump.dpi), this.cw - SCALE(30, this.pump.dpi), SCALE(20, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(10, this.pump.dpi), SCALE(24, this.pump.dpi), SCALE(192, this.pump.dpi), SCALE(192, this.pump.dpi), SWP_NOZORDER);
+                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._caption, 0, SCALE(214, this.pump.dpi), SCALE(24, this.pump.dpi), this.cw - SCALE(234, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    if (this.pump._checkbox != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._checkbox, 0, SCALE(214, this.pump.dpi), SCALE(140, this.pump.dpi), this.cw - SCALE(234, this.pump.dpi), SCALE(60, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    if (this.pump._link != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._link, 0, SCALE(214, this.pump.dpi), SCALE(185, this.pump.dpi), this.cw - SCALE(234, this.pump.dpi), SCALE(20, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._username, 0, SCALE(15, this.pump.dpi), this.ch - SCALE(40, this.pump.dpi), SCALE(335, this.pump.dpi), SCALE(24, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._allowbutton, 0, this.cw - SCALE(190, this.pump.dpi), this.ch - SCALE(44, this.pump.dpi), SCALE(88, this.pump.dpi), SCALE(26, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     this.pump._user32.DeferWindowPos(HDWP, this.pump._denybutton, 0, this.cw - SCALE(98, this.pump.dpi), this.ch - SCALE(44, this.pump.dpi), SCALE(88, this.pump.dpi), SCALE(26, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
@@ -430,6 +439,22 @@ function pump_onHwnd(h)
                 this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [c, WM_SETFONT, this.pump.buttonfont, 1]);
             }).parentPromise.pump = this;
     }
+        this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('NONE', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
+        SCALE(10, this.dpi),         // x position 
+        SCALE(24, this.dpi),         // y position 
+        SCALE(192, this.dpi),        // Width
+        SCALE(192, this.dpi),        // Height
+        h,          // Parent window
+        0xFFF1,     // Child ID
+        0,
+        0).then(function (h)
+        {
+            this.pump._avatar = h;
+            if (this.pump.options != null && this.pump.options.bitmap != null)
+            {
+                this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, STM_SETIMAGE, IMAGE_BITMAP, this.pump.options.bitmap.Deref()]);
+            }
+        }).parentPromise.pump = this;
     this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable(this.username, { wide: true }), WS_TABSTOP | WS_VISIBLE | WS_CHILD | SS_LEFT,
         SCALE(15, this.dpi),         // x position 
         SCALE(216, this.dpi),          // y position 
@@ -472,6 +497,7 @@ function createLocal(title, caption, username, options)
     }
 
     if (!options.translations.Title) { options.translations.Title = title; }
+    if (!options.b64Image) { options.b64Image = logoImage; }
     if (!options.font) { options.font = 'Segoe UI'; }
     if (!options.background || !options.foreground)
     {
@@ -493,11 +519,14 @@ function createLocal(title, caption, username, options)
     if (sh != null)
     {
         var primary = require('monitor-info')._user32.MonitorFromWindow(0, MONITOR_DEFAULTTOPRIMARY);
-        var xdpi = require('_GenericMarshal').CreateVariable(4);
-        var ydpi = require('_GenericMarshal').CreateVariable(4);
+        if (primary && primary.Val != 0)
+        {
+            var xdpi = require('_GenericMarshal').CreateVariable(4);
+            var ydpi = require('_GenericMarshal').CreateVariable(4);
 
-        sh.GetDpiForMonitor(primary, 0, xdpi, ydpi);
-        ret.opt.window.dpi = xdpi.toBuffer().readUInt32LE();
+            sh.GetDpiForMonitor(primary, 0, xdpi, ydpi);
+            ret.opt.window.dpi = xdpi.toBuffer().readUInt32LE();
+        }
 
         console.info1('DPI of Primary Display is: ' + ret.opt.window.dpi);
         ret.opt.window.width = SCALE(580, ret.opt.window.dpi);
