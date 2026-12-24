@@ -81,6 +81,8 @@ const SS_LEFT = 0x00000000;
 const SS_CENTER = 0x00000001;
 const SS_RIGHT = 0x00000002;
 const SS_REALSIZECONTROL = 0x00000040;
+const WM_NCHITTEST = 0x0084;
+const HTCAPTION = 2;
 const DS_CENTER = 0x0800;
 const SS_CENTERIMAGE = 0x00000200;
 
@@ -151,9 +153,13 @@ const STM_GETIMAGE = 0x0173;
 const IMAGE_BITMAP = 0;
 
 // MeshCentral mesh mark (favicon geometry), rendered in the site brand blue (--intel-blue #0068B5), palette PNG, 192x192.
+var closeIconImage = "iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAACrUlEQVR42u1VT0hTcRz//t6Gy1m6t7lcJgV5S6XoFJ0ytAWaDQ+PCCKWFC26BJ26vPfOXQrG4G3UyqHEW6Jsg9QgUzrVQcTmYYc6pCa4ufcmbG7vz7eDDGI4e5p1iH2uX/h8vt/v5/f9/ABqqOG/gCiKJpZlqWp1RCSiKJoOROxXIUQkO4ntVt+XWODlxEDg+ZtT5Wkr66GQaA+OJpg/Ei0TC5H4gJj4iKHReFIQxo5VrvjJ8HBDcCT2fnz6EwqR2P3KpipR1ZdkMomISEDFlJyTv9hs9tPUkbopf1h0MQyjcRyHghCz2ig6RtOO7kx6fQV1mEdEkkwmsRpv1U5mZ2cRAKhHD++tu/s946qquW20o0tTVHff4PVoPPOj1FRU3trs9ks5WVpWCorb5702DwAUz/N6NV5iZLUMw2j+cMJlqYN3DufRzvTa6medENnpbOmRspnVkqr0+m56llh2xszz3epufMSonwzDaE9Doy2HGxon6iyW84AASklJacrW1bu3BlMsy5p5nld/x0UZESz72dpkzuo6bgICICIgaPnNkpoGAOjo6EAjXJSR0+B5Xg8G4/WyUj/paHb2Fgr5r1uFwqLN3ny2yWqd84cTLoZhNCPHv+tKEZEQQlCIxaxUjsS3H4i8oivKRcVkylgImWuk6U4pm1k0F8llr7d/rdzgngURkXAcR9rbLzRvmYojNO3oycnScimvuH1DniUAAH9YdFks9dM22tElbaQXKKAGb9/o+wYAQAjBPa2U4z6YeJ7XC6R4p/X4iR5Zkr4XivkrviHPEsuyZlEUTQ+8zJq+WXJL2Y2F1raTZ1Rdf0wIwWg0Su0nbAgiknA4fOjF68lnQiR2btvTGXNlGgUjY22volOBwEiCPpBM3SnIDyywd5rU6Pf0N8RrqOHf4yef0mZ+T8oG2AAAAABJRU5ErkJggg==";
+var hairLineImage = "iVBORw0KGgoAAAANSUhEUgAAACAAAAACCAYAAAA5Ht7JAAAAGElEQVR4nGN08gj6zzCAgGkgLWdgYGAAANwHAd+m2/TeAAAAAElFTkSuQmCC";
+var okButtonImage = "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";
 var logoImage = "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";
 const SS_BITMAP = 0x0000000E;
 const SS_NOTIFY = 0x00000100;
+const SS_NOPREFIX = 0x00000080;
 
 
 
@@ -244,16 +250,31 @@ function pump_onMessage(msg)
             switch(msg.wparam)
             {
                 case 0xFFF3: // OK
+                case 0xFFF5: // Close
                     if (this.timeout != null) { clearTimeout(this.timeout); this.timeout = null; }
                     this.promise.resolve();
                     this.close();
                     break;
             }
             break;
-        case WM_SETFOCUS:
-            // Read-only caption: never park the caret in the text box; keep focus on the button.
-            if (this._HANDLE != null && this._button != null) { if (!this._sfset) { try { this._user32.CreateMethod('SetFocus'); this._sfset = true; } catch (exsf) { } } if (this._sfset) this._user32.SetFocus(this._button); }
+        case WM_NCHITTEST:
+            {
+                if (this._HANDLE == null) break;
+                if (!this._hitReady) { try { this._user32.CreateMethod('ScreenToClient'); this._hitReady = true; } catch (exhc) { break; } }
+                var sx = msg.lparam & 0xFFFF; var sy = (msg.lparam >> 16) & 0xFFFF;
+                if (sx > 32767) sx -= 65536;
+                if (sy > 32767) sy -= 65536;
+                var pt = GM.CreateVariable(8);
+                pt.toBuffer().writeInt32LE(sx, 0);
+                pt.toBuffer().writeInt32LE(sy, 4);
+                this._user32.ScreenToClient(this._HANDLE, pt);
+                var ly = pt.toBuffer().readInt32LE(4);
+                if (ly >= 0 && ly < SCALE(56, this.dpi)) { var rct = GM.CreateVariable(4); rct.toBuffer().writeInt32LE(HTCAPTION); return (rct); }
+            }
             break;
+        case WM_SETFOCUS:
+            // No editable controls anywhere in the Next skin: refuse focus so nothing can ever show a caret.
+            { var rg = GM.CreateVariable(4); rg.toBuffer().writeInt32LE(1); return (rg); }
         case WM_CLOSE:
             if (this.timeout != null) { clearTimeout(this.timeout); this.timeout = null; }
             this.promise.resolve();
@@ -283,7 +304,7 @@ function pump_onMessage(msg)
 
                     this.dpi = xdpi.toBuffer().readUInt32LE();
                     msg.lparam_raw.Deref(ptrsize == 4 ? 16 : 24, 4).toBuffer().writeInt32LE(SCALE(580, this.dpi));
-                    msg.lparam_raw.Deref(ptrsize == 4 ? 20 : 28, 4).toBuffer().writeInt32LE(SCALE(295, this.dpi));
+                    msg.lparam_raw.Deref(ptrsize == 4 ? 20 : 28, 4).toBuffer().writeInt32LE(SCALE(330, this.dpi));
 
                     var ret = GM.CreatePointer();
                     ret.increment(0, true);
@@ -306,25 +327,19 @@ function pump_onMessage(msg)
                 if (ch != (ch | 0) || ch < SCALE(100, dpi) || ch > SCALE(4000, dpi)) ch = SCALE(264, dpi);
                 if (this.layoutCw == cw && this.layoutCh == ch) break; // Already laid out at this size
                 this.cw = cw; this.ch = ch;
-                this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [4]).then(function (HDWP)
+                this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [6]).then(function (HDWP)
                 {
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(10, this.pump.dpi), SCALE(24, this.pump.dpi), SCALE(192, this.pump.dpi), SCALE(192, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._captionHwnd, 0, SCALE(214, this.pump.dpi), SCALE(24, this.pump.dpi), this.cw - SCALE(234, this.pump.dpi), SCALE(160, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._username, 0, SCALE(10, this.pump.dpi), this.ch - SCALE(44, this.pump.dpi), SCALE(335, this.pump.dpi), SCALE(30, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._button, 0, this.cw - SCALE(115, this.pump.dpi), this.ch - SCALE(44, this.pump.dpi), SCALE(100, this.pump.dpi), SCALE(30, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(16, this.pump.dpi), SCALE(14, this.pump.dpi), SCALE(28, this.pump.dpi), SCALE(28, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._title, 0, SCALE(52, this.pump.dpi), SCALE(17, this.pump.dpi), this.cw - SCALE(110, this.pump.dpi), SCALE(24, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._closebtn, 0, this.cw - SCALE(44, this.pump.dpi), SCALE(14, this.pump.dpi), SCALE(28, this.pump.dpi), SCALE(28, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._hair, 0, 0, SCALE(56, this.pump.dpi), this.cw, SCALE(1, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._captionHwnd, 0, SCALE(16, this.pump.dpi), SCALE(72, this.pump.dpi), this.cw - SCALE(32, this.pump.dpi), this.ch - SCALE(136, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._button, 0, SCALE(24, this.pump.dpi), this.ch - SCALE(52, this.pump.dpi), this.cw - SCALE(48, this.pump.dpi), SCALE(36, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     this.pump._addAsyncMethodCall(this.pump._user32.InvalidateRect.async, [this.pump._HANDLE, 0, 1]);
                     this.pump._addAsyncMethodCall(this.pump._user32.EndDeferWindowPos.async, [HDWP]).then(function (r)
                     {
-                        if (r != null && r.Val != null && r.Val == 0) return; // Failed; retry on next size change
+                        if (r != null && r.Val != null && r.Val == 0) return;
                         this.pump.layoutCw = this.pump.cw; this.pump.layoutCh = this.pump.ch;
-                        this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._button, WM_SETFONT, this.pump.buttonfont, 1]);
-                        this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._username, WM_SETFONT, this.pump.font, 1]);
-                        this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._captionHwnd, WM_SETFONT, this.pump.font, 1]);
-                        var fmt = GM.CreateVariable(92);
-                        fmt.toBuffer().writeUInt32LE(92);
-                        fmt.toBuffer().writeUInt32LE(CFM_COLOR, 4);
-                        fmt.toBuffer().writeUInt32LE(this.pump.options.foreground, 20);
-                        this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._captionHwnd, EM_SETCHARFORMAT, SCF_ALL, fmt]);
                     }).parentPromise.pump = this.pump;
                 }).parentPromise.pump = this;
             }
@@ -340,29 +355,8 @@ function pump_onHwnd(h)
 
     this._addAsyncMethodCall(this._user32.SetClassLongPtrA.async, [h, GCLP_HCURSOR, this._ARROW]);
 
-    this._addCreateWindowEx(0, GM.CreateVariable('BUTTON', { wide: true }), GM.CreateVariable(this.translations.OK, { wide: true }), WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
-        SCALE(461, this.dpi),        // x position 
-        SCALE(213, this.dpi),        // y position 
-        SCALE(88, this.dpi),         // Button width
-        SCALE(26, this.dpi),         // Button height
-        // (geometry is initial; WM_WINDOWPOSCHANGED re-lays out against the real client rect)
-        h,          // Parent window
-        0xFFF3,     // Child ID
-        0,
-        0).then(function (h)
-        {
-            this.pump._button = h;
-            this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, WM_SETFONT, this.pump.buttonfont, 1]);
-        }).parentPromise.pump = this;
-        this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('NONE', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
-        SCALE(10, this.dpi),         // x position 
-        SCALE(24, this.dpi),         // y position 
-        SCALE(192, this.dpi),        // Width
-        SCALE(192, this.dpi),        // Height
-        h,          // Parent window
-        0xFFF1,     // Child ID
-        0,
-        0).then(function (h)
+    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('NONE', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
+        SCALE(16, this.dpi), SCALE(14, this.dpi), SCALE(28, this.dpi), SCALE(28, this.dpi), h, 0xFFF1, 0, 0).then(function (h)
         {
             this.pump._avatar = h;
             if (this.pump.options != null && this.pump.options.bitmap != null)
@@ -370,48 +364,55 @@ function pump_onHwnd(h)
                 this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, STM_SETIMAGE, IMAGE_BITMAP, this.pump.options.bitmap.Deref()]);
             }
         }).parentPromise.pump = this;
-    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable(this.username, { wide: true }), WS_TABSTOP | WS_VISIBLE | WS_CHILD | SS_LEFT,
-        SCALE(15, this.dpi),         // x position 
-        SCALE(216, this.dpi),        // y position 
-        SCALE(335, this.dpi),        // width
-        SCALE(24, this.dpi),         // height
-        h,          // Parent window
-        0xFFF2,     // Child ID
-        0,
-        0).then(function (h)
+    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable(this.translations.Title, { wide: true }), WS_VISIBLE | WS_CHILD | SS_LEFT | SS_NOPREFIX,
+        SCALE(52, this.dpi), SCALE(17, this.dpi), SCALE(470, this.dpi), SCALE(24, this.dpi), h, 0xFFF6, 0, 0).then(function (h)
         {
-            this.pump._username = h;
-            this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, WM_SETFONT, this.pump.font, 1]);
+            this.pump._title = h;
+            this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, WM_SETFONT, this.pump.titlefont, 1]);
         }).parentPromise.pump = this;
-
-    this._addCreateWindowEx(0, GM.CreateVariable('RICHEDIT50W', { wide: true }), GM.CreateVariable(this.translations.Caption, { wide: true }), ES_READONLY | WS_TABSTOP | WS_VISIBLE | WS_CHILD | SS_LEFT | ES_MULTILINE | WS_VSCROLL,
-        SCALE(15, this.dpi),         // x position 
-        SCALE(12, this.dpi),         // y position 
-        SCALE(534, this.dpi),        // width
-        SCALE(190, this.dpi),        // height
-        h,          // Parent window
-        0xFFF4,     // Child ID
-        0,
-        0).then(function (h)
+    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL | SS_NOTIFY,
+        SCALE(528, this.dpi), SCALE(14, this.dpi), SCALE(28, this.dpi), SCALE(28, this.dpi), h, 0xFFF5, 0, 0).then(function (h)
+        {
+            this.pump._closebtn = h;
+            if (this.pump.options.closebitmap != null) { this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, STM_SETIMAGE, IMAGE_BITMAP, this.pump.options.closebitmap.Deref()]); }
+        }).parentPromise.pump = this;
+    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
+        0, SCALE(56, this.dpi), SCALE(580, this.dpi), SCALE(1, this.dpi), h, 0xFFF7, 0, 0).then(function (h)
+        {
+            this.pump._hair = h;
+            if (this.pump.options.hairbitmap != null) { this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, STM_SETIMAGE, IMAGE_BITMAP, this.pump.options.hairbitmap.Deref()]); }
+        }).parentPromise.pump = this;
+    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable(this.translations.Caption, { wide: true }), WS_VISIBLE | WS_CHILD | SS_LEFT,
+        SCALE(16, this.dpi), SCALE(72, this.dpi), SCALE(548, this.dpi), SCALE(200, this.dpi), h, 0xFFF4, 0, 0).then(function (h)
         {
             this.pump._captionHwnd = h;
             this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, WM_SETFONT, this.pump.font, 1]);
-            this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, EM_SETBKGNDCOLOR, 0, this.pump.options.background]).then(function ()
+            if (this.pump.messages.length > 1)
             {
-                var fmt = GM.CreateVariable(92);
-                fmt.toBuffer().writeUInt32LE(92);
-                fmt.toBuffer().writeUInt32LE(CFM_COLOR, 4);
-                fmt.toBuffer().writeUInt32LE(this._vars.pump.options.foreground, 20);
-                this._vars.pump._addAsyncMethodCall(this._vars.pump._user32.SendMessageW.async, [this._vars.hwnd, EM_SETCHARFORMAT, SCF_ALL, fmt]);
-                if(this._vars.pump.messages.length>1)
-                {
-                    // A new message was added before we finished setting up
-                    this._vars.pump._addAsyncMethodCall(this._vars.pump._user32.SetWindowTextW.async, [this._vars.pump._captionHwnd, GM.CreateVariable(this._vars.pump.messages.join('\r\n'), { wide: true })]);
-                }
-            }).parentPromise._vars = { hwnd: h, pump: this.pump };
-
+                this.pump._addAsyncMethodCall(this.pump._user32.SetWindowTextW.async, [h, GM.CreateVariable(this.pump.messages.join('\r\n'), { wide: true })]);
+            }
+        }).parentPromise.pump = this;
+    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL | SS_NOTIFY,
+        SCALE(24, this.dpi), SCALE(278, this.dpi), SCALE(532, this.dpi), SCALE(36, this.dpi), h, 0xFFF3, 0, 0).then(function (h)
+        {
+            this.pump._button = h;
+            if (this.pump.options.okbitmap != null) { this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, STM_SETIMAGE, IMAGE_BITMAP, this.pump.options.okbitmap.Deref()]); }
         }).parentPromise.pump = this;
 }
+function makeBitmap(b64str, bgcolor)
+{
+    var raw = Buffer.from(b64str, 'base64');
+    var nbuff = GM.CreateVariable(raw.length);
+    raw.copy(nbuff.toBuffer());
+    var istream = SHM.SHCreateMemStream(nbuff, raw.length);
+    var pimage = GM.CreatePointer();
+    var hbitmap = GM.CreatePointer();
+    gdip.GdipCreateBitmapFromStream(istream, pimage);
+    if (pimage == null || pimage.Val == 0) return null;
+    gdip.GdipCreateHBITMAPFromBitmap(pimage.Deref(), hbitmap, bgcolor);
+    return hbitmap;
+}
+
 function createLocal(title, caption, username, options)
 {
     if (options == null) { options = {}; }
@@ -429,20 +430,16 @@ function createLocal(title, caption, username, options)
     if (typeof options.background != 'number') { options.background = 0x00F0F0F0; }
     if (typeof options.foreground != 'number') { options.foreground = 0x00000000; }
     if (!options.font) { options.font = 'Segoe UI'; }
-    if (!options.background || !options.foreground)
-    {
-        var _sysu32 = GM.CreateNativeProxy('user32.dll');
-        _sysu32.CreateMethod('GetSysColor');
-        if (!options.background) { options.background = _sysu32.GetSysColor(COLOR_BTNFACE).Val; }
-        if (!options.foreground) { options.foreground = _sysu32.GetSysColor(COLOR_WINDOWTEXT).Val; }
-    }
+    if (!options.background) { options.background = 0x2D2723; }   // #23272D site dark surface (BGR)
+    if (!options.foreground) { options.foreground = 0xFFFFFF; }
+
     var ret = new promise(promise.defaultInit);
     ret.messages = [options.translations.Caption];
     ret.opt =
     {
         window:
         {
-            winstyles: MessagePump.WindowStyles.WS_VISIBLE | MessagePump.WindowStyles.WS_CAPTION | MessagePump.WindowStyles.WS_SYSMENU,
+            winstyles: MessagePump.WindowStyles.WS_VISIBLE | MessagePump.WindowStyles.WS_POPUP,
             x: 300, y: 300, left: 0, right: 300, width: 580, height: 295, title: title, background: options.background
         },
     };
@@ -465,7 +462,7 @@ function createLocal(title, caption, username, options)
     }
     //ret.opt.window.dpi = 216;
     ret.opt.window.width = SCALE(580,ret.opt.window.dpi);
-    ret.opt.window.height = SCALE(295, ret.opt.window.dpi);
+    ret.opt.window.height = SCALE(330, ret.opt.window.dpi);
 
     var rect = GM.CreateVariable(16);
     var startupinput = require('_GenericMarshal').CreateVariable(24);
@@ -493,6 +490,20 @@ function createLocal(title, caption, username, options)
     ret.pump.options = options;
     ret.pump.font = ret.pump._gdi32.CreateFontW(SCALE(20, ret.pump.dpi), 0, 0, 0, FW_DONTCARE, 0, 0, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, GM.CreateVariable(options.font, { wide: true }));
     ret.pump.buttonfont = ret.pump._gdi32.CreateFontW(SCALE(15, ret.pump.dpi), 0, 0, 0, FW_DONTCARE, 0, 0, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, GM.CreateVariable(options.font, { wide: true }));
+    ret.pump.titlefont = ret.pump._gdi32.CreateFontW(SCALE(15, ret.pump.dpi), 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, GM.CreateVariable(options.font, { wide: true }));
+    try
+    {
+        if (!options.startupdone)
+        {
+            startupinput.toBuffer().writeUInt32LE(1);
+            gdip.GdiplusStartup(ret.gdipToken, startupinput, 0);
+            options.startupdone = true;
+        }
+        options.closebitmap = makeBitmap(closeIconImage, options.background);
+        options.hairbitmap = makeBitmap(hairLineImage, options.background);
+        options.okbitmap = makeBitmap(okButtonImage, options.background);
+    }
+    catch (exbm) { }
 
     if (options.b64Image)
     {
