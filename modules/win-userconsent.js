@@ -136,7 +136,7 @@ const STM_GETIMAGE = 0x0173;
 const IMAGE_BITMAP = 0;
 
 // MeshCentral mesh mark in the site brand blue (--intel-blue #0068B5), palette PNG, 192x192.
-var logoImage = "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";
+var logoImage = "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";
 const SS_BITMAP = 0x0000000E;
 
 
@@ -350,7 +350,7 @@ function pump_onMessage(msg)
                 this.cw = cw; this.ch = ch;
                 this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [6]).then(function (HDWP)
                 {
-                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(12, this.pump.dpi), SCALE(12, this.pump.dpi), SCALE(96, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER);
+                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(12, this.pump.dpi), (this.ch - SCALE(96, this.pump.dpi)) / 2, SCALE(96, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER);
                     HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._caption, 0, SCALE(120, this.pump.dpi), SCALE(12, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), SCALE(80, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     if (this.pump._checkbox != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._checkbox, 0, SCALE(120, this.pump.dpi), SCALE(98, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), SCALE(52, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     if (this.pump._link != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._link, 0, SCALE(120, this.pump.dpi), SCALE(152, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), SCALE(20, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
@@ -385,8 +385,8 @@ function pump_onHwnd(h)
 
 
     this._addCreateWindowEx(0, GM.CreateVariable('BUTTON', { wide: true }), GM.CreateVariable(this.translations.Allow, { wide: true }), WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
-        SCALE(374, this.dpi),        // x position 
-        SCALE(212, this.dpi),        // y position 
+        SCALE(226, this.dpi),        // x position 
+        SCALE(183, this.dpi),        // y position 
         SCALE(88, this.dpi),         // Button width
         SCALE(26, this.dpi),         // Button height
         h,          // Parent window
@@ -398,8 +398,8 @@ function pump_onHwnd(h)
             this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [c, WM_SETFONT, this.pump.buttonfont, 1]);
         }).parentPromise.pump = this;
     this._addCreateWindowEx(0, GM.CreateVariable('BUTTON', { wide: true }), GM.CreateVariable(this.translations.Deny, { wide: true }), WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
-        SCALE(466, this.dpi),        // x position 
-        SCALE(212, this.dpi),        // y position 
+        SCALE(322, this.dpi),        // x position 
+        SCALE(183, this.dpi),        // y position 
         SCALE(88, this.dpi),         // Button width
         SCALE(26, this.dpi),         // Button height
         h,          // Parent window
@@ -414,9 +414,9 @@ function pump_onHwnd(h)
     if (this.options.noCheck != true)
     {
         this._addCreateWindowEx(0, GM.CreateVariable('BUTTON', { wide: true }), GM.CreateVariable(this.translations.Auto, { wide: true }), WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_CHECKBOX | BS_MULTILINE,
-            SCALE(15, this.dpi),         // x position 
-            SCALE(140, this.dpi),          // y position 
-            SCALE(534, this.dpi),        // width
+            SCALE(120, this.dpi),         // x position 
+            SCALE(98, this.dpi),          // y position 
+            SCALE(289, this.dpi),        // width
             SCALE(60, this.dpi),         // height
             h,          // Parent window
             0xFFF0,     // Child ID
@@ -430,9 +430,9 @@ function pump_onHwnd(h)
     else if(this.linkText != null)
     {
         this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable(this.linkText.text, { wide: true }), WS_TABSTOP | WS_VISIBLE | WS_CHILD | SS_LEFT | SS_NOTIFY,
-            SCALE(15, this.dpi),         // x position 
-            SCALE(185, this.dpi),          // y position 
-            SCALE(335, this.dpi),        // width
+            SCALE(120, this.dpi),         // x position 
+            SCALE(152, this.dpi),          // y position 
+            SCALE(289, this.dpi),        // width
             SCALE(20, this.dpi),         // height
             h,          // Parent window
             0xFFD0,     // Child ID
@@ -445,7 +445,7 @@ function pump_onHwnd(h)
     }
         this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('NONE', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
         SCALE(12, this.dpi),         // x position 
-        SCALE(12, this.dpi),         // y position 
+        SCALE(62, this.dpi),         // y position 
         SCALE(96, this.dpi),        // Width
         SCALE(96, this.dpi),        // Height
         h,          // Parent window
@@ -460,9 +460,9 @@ function pump_onHwnd(h)
             }
         }).parentPromise.pump = this;
         this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable(this.translations.Caption, { wide: true }), WS_TABSTOP | WS_VISIBLE | WS_CHILD | SS_LEFT,
-        SCALE(15, this.dpi),         // x position 
+        SCALE(120, this.dpi),         // x position 
         SCALE(12, this.dpi),           // y position 
-        SCALE(534, this.dpi),        // width
+        SCALE(289, this.dpi),        // width
         SCALE(120, this.dpi),        // height
         h,          // Parent window
         0xFFF5,     // Child ID
@@ -566,30 +566,8 @@ function createLocal(title, caption, username, options)
         if (status.Val == 0)
         {
             options.bitmap = hbitmap;
-            var format = GM.CreateVariable(4);
-            console.info1('PixelFormatStatus: ' + gdip.GdipGetImagePixelFormat(pimage.Deref(), format).Val);
-            console.info1('PixelFormat: ' + format.toBuffer().readInt32LE());
-            var nb = GM.CreatePointer();
+            gdip.GdipDisposeImage(pimage.Deref());
 
-            console.info1('FromScan0: ' + gdip.GdipCreateBitmapFromScan0(192, 192, 0, format.toBuffer().readInt32LE(), 0, nb).Val);
-
-            var REAL_h = GM.CreateVariable(4);
-            var REAL_w = GM.CreateVariable(4);
-            console.info1('GetRes_W: ' + gdip.GdipGetImageHorizontalResolution(pimage.Deref(), REAL_w).Val);
-            console.info1('GetRes_H: ' + gdip.GdipGetImageVerticalResolution(pimage.Deref(), REAL_h).Val);
-            console.info1('Source DPI: ' + REAL_w.toBuffer().readFloatLE() + ' X ' + REAL_h.toBuffer().readFloatLE());
-            console.info1('SetRes: ' + gdip.GdipBitmapSetResolution(nb.Deref(), REAL_w.toBuffer().readFloatLE(), REAL_h.toBuffer().readFloatLE()).Val);
-
-            var graphics = GM.CreatePointer();
-            console.info1('GdipGetImageGraphicsContext: ' + gdip.GdipGetImageGraphicsContext(nb.Deref(), graphics).Val);
-            console.info1('GdipSetSmoothingMode: ' + gdip.GdipSetSmoothingMode(graphics.Deref(), SmoothingModeAntiAlias).Val);
-            console.info1('InterpolationModeBicubic: ' + gdip.GdipSetInterpolationMode(graphics.Deref(), InterpolationModeBicubic).Val);
-            console.info1('DrawImage: ' + gdip.GdipDrawImageRectI(graphics.Deref(), pimage.Deref(), 0, 0, 192, 192).Val);
-
-            var scaledhbitmap = GM.CreatePointer();
-            //console.info1('GetScaledHBITMAP: ' + gdip.GdipCreateHBITMAPFromBitmap(nb.Deref(), scaledhbitmap, options.background).Val);
-            console.info1('GetScaledHBITMAP: ' + gdip.GdipCreateHBITMAPFromBitmap(nb.Deref(), scaledhbitmap, gdip_RGB(options.background)).Val);
-            options.bitmap = scaledhbitmap;
 
             console.info1('ImageDispose: ' + gdip.GdipDisposeImage(pimage.Deref()).Val);
         }
