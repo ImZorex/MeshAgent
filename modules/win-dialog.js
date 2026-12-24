@@ -23,6 +23,7 @@ const WM_SETFONT = 0x0030;
 const WM_CTLCOLORSTATIC = 0x0138;
 const WM_CTLCOLOREDIT = 0x0135;
 const WM_CLOSE = 0x0010;
+const WM_SETFOCUS = 0x0007;
 const COLOR_WINDOWTEXT = 8;
 const COLOR_BTNFACE = 15;
 
@@ -248,6 +249,10 @@ function pump_onMessage(msg)
                     this.close();
                     break;
             }
+            break;
+        case WM_SETFOCUS:
+            // Read-only caption: never park the caret in the text box; keep focus on the button.
+            if (this._HANDLE != null && this._button != null) { if (!this._sfset) { try { this._user32.CreateMethod('SetFocus'); this._sfset = true; } catch (exsf) { } } if (this._sfset) this._user32.SetFocus(this._button); }
             break;
         case WM_CLOSE:
             if (this.timeout != null) { clearTimeout(this.timeout); this.timeout = null; }
