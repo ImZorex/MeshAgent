@@ -364,7 +364,6 @@ function pump_onMessage(msg)
                         this.pump.layoutCw = this.pump.cw; this.pump.layoutCh = this.pump.ch;
                         this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._allowbutton, WM_SETFONT, this.pump.buttonfont, 1]);
                         this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._denybutton, WM_SETFONT, this.pump.buttonfont, 1]);
-                        this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._username, WM_SETFONT, this.pump.buttonfont, 1]);
                         this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._caption, WM_SETFONT, this.pump.font, 1]);
                         if (this.pump._checkbox != null) this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._checkbox, WM_SETFONT, this.pump.buttonfont, 1]);
                         if (this.pump._link != null) this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [this.pump._link, WM_SETFONT, this.pump.buttonfont, 1]);
