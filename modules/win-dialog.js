@@ -302,7 +302,7 @@ function pump_onMessage(msg)
                 this.cw = cw; this.ch = ch;
                 this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [3]).then(function (HDWP)
                 {
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(12, this.pump.dpi), (this.ch - SCALE(96, this.pump.dpi)) / 2, SCALE(96, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(12, this.pump.dpi), ((this.ch - SCALE(96, this.pump.dpi)) / 2) - SCALE(60, this.pump.dpi), SCALE(96, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     this.pump._user32.DeferWindowPos(HDWP, this.pump._captionHwnd, 0, SCALE(120, this.pump.dpi), SCALE(12, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), this.ch - SCALE(75, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     this.pump._user32.DeferWindowPos(HDWP, this.pump._button, 0, this.cw - SCALE(102, this.pump.dpi), this.ch - SCALE(37, this.pump.dpi), SCALE(90, this.pump.dpi), SCALE(27, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     this.pump._addAsyncMethodCall(this.pump._user32.InvalidateRect.async, [this.pump._HANDLE, 0, 1]);
@@ -326,7 +326,7 @@ function pump_onHwnd(h)
     this._addAsyncMethodCall(this._user32.SetClassLongPtrA.async, [h, GCLP_HCURSOR, this._ARROW]);
 
     this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('NONE', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
-        SCALE(12, this.dpi), SCALE(62, this.dpi), SCALE(96, this.dpi), SCALE(96, this.dpi), h, 0xFFF1, 0, 0).then(function (h)
+        SCALE(12, this.dpi), SCALE(2, this.dpi), SCALE(96, this.dpi), SCALE(96, this.dpi), h, 0xFFF1, 0, 0).then(function (h)
         {
             this.pump._avatar = h;
             if (this.pump.options != null && this.pump.options.bitmap != null)
