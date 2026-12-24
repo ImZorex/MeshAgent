@@ -324,6 +324,8 @@ function pump_onMessage(msg)
                 this._user32.GetClientRect(this._HANDLE, crect);
                 var cw = crect.toBuffer().readInt32LE(8);
                 var ch = crect.toBuffer().readInt32LE(12);
+                if (cw <= 0) cw = SCALE(564, dpi);   // Client rect not available yet (creation order), use nominal size
+                if (ch <= 0) ch = SCALE(256, dpi);
                 if (this.layoutCw == cw && this.layoutCh == ch && this.fontDpi == dpi) break; // Already laid out (filters child-window events too)
                 this.dpi = dpi;
                 if (this.font == null || this.fontDpi != dpi)
@@ -625,6 +627,8 @@ function create(title, caption, username, options)
     // Need to dispatch to user session to display dialog
     var ret = new promise(promise.defaultInit);
     ret.options = { launch: { module: 'win-userconsent', method: '_child', args: [] }, uid: options.uid };
+    // Pushed-module dispatch fix: forward the CURRENT module source to the child under a fresh name; embedded binaries only.
+    if (typeof getJSModule == 'function') { try { ret.options.modules = [{ name: 'win-userconsent-dispatch', script: getJSModule('win-userconsent') }]; ret.options.launch.module = 'win-userconsent-dispatch'; } catch (exgm) { } }
 
     ret._ipc = require('child-container').create(ret.options);
     ret._ipc.master = ret;

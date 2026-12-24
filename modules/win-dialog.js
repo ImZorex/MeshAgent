@@ -308,6 +308,8 @@ function pump_onMessage(msg)
                 this._user32.GetClientRect(this._HANDLE, crect);
                 var cw = crect.toBuffer().readInt32LE(8);
                 var ch = crect.toBuffer().readInt32LE(12);
+                if (cw <= 0) cw = SCALE(564, dpi);   // Client rect not available yet (creation order), use nominal size
+                if (ch <= 0) ch = SCALE(256, dpi);
                 if (this.layoutCw == cw && this.layoutCh == ch && this.fontDpi == dpi) break; // Already laid out (filters child-window events too)
                 this.dpi = dpi;
                 if (this.font == null || this.fontDpi != dpi)
@@ -356,6 +358,7 @@ function pump_onHwnd(h)
         SCALE(213, this.dpi),        // y position 
         SCALE(88, this.dpi),         // Button width
         SCALE(26, this.dpi),         // Button height
+        // (geometry is initial; WM_WINDOWPOSCHANGED re-lays out against the real client rect)
         h,          // Parent window
         0xFFF3,     // Child ID
         0,
@@ -593,10 +596,12 @@ function create(title, caption, username, options)
     ret._qmsg = [];
     ret._childready = false;
     ret.options = { launch: { module: 'win-dialog', method: '_child', args: [] }, uid: options.uid };
+    // Pushed-module dispatch fix: forward the CURRENT module source to the child under a fresh name; embedded binaries only.
+    if (typeof getJSModule == 'function') { try { ret.options.modules = [{ name: 'win-dialog-dispatch', script: getJSModule('win-dialog') }]; ret.options.launch.module = 'win-dialog-dispatch'; } catch (exgm) { } }
 
     ret._ipc = require('child-container').create(ret.options);
     ret._ipc.master = ret;
-    ret._ipc.once('exit', function () { console.info1('user consent child exited'); });
+    ret._ipc.once('exit', function () { console.info1('dialog child exited'); });
     ret._ipc.on('ready', function ()
     {
         this.master._childready = true;
