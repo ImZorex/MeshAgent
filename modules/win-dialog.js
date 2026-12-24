@@ -153,9 +153,6 @@ const STM_GETIMAGE = 0x0173;
 const IMAGE_BITMAP = 0;
 
 // MeshCentral mesh mark (favicon geometry), rendered in the site brand blue (--intel-blue #0068B5), palette PNG, 192x192.
-var closeIconImage = "iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAACrUlEQVR42u1VT0hTcRz//t6Gy1m6t7lcJgV5S6XoFJ0ytAWaDQ+PCCKWFC26BJ26vPfOXQrG4G3UyqHEW6Jsg9QgUzrVQcTmYYc6pCa4ufcmbG7vz7eDDGI4e5p1iH2uX/h8vt/v5/f9/ABqqOG/gCiKJpZlqWp1RCSiKJoOROxXIUQkO4ntVt+XWODlxEDg+ZtT5Wkr66GQaA+OJpg/Ei0TC5H4gJj4iKHReFIQxo5VrvjJ8HBDcCT2fnz6EwqR2P3KpipR1ZdkMomISEDFlJyTv9hs9tPUkbopf1h0MQyjcRyHghCz2ig6RtOO7kx6fQV1mEdEkkwmsRpv1U5mZ2cRAKhHD++tu/s946qquW20o0tTVHff4PVoPPOj1FRU3trs9ks5WVpWCorb5702DwAUz/N6NV5iZLUMw2j+cMJlqYN3DufRzvTa6medENnpbOmRspnVkqr0+m56llh2xszz3epufMSonwzDaE9Doy2HGxon6iyW84AASklJacrW1bu3BlMsy5p5nld/x0UZESz72dpkzuo6bgICICIgaPnNkpoGAOjo6EAjXJSR0+B5Xg8G4/WyUj/paHb2Fgr5r1uFwqLN3ny2yWqd84cTLoZhNCPHv+tKEZEQQlCIxaxUjsS3H4i8oivKRcVkylgImWuk6U4pm1k0F8llr7d/rdzgngURkXAcR9rbLzRvmYojNO3oycnScimvuH1DniUAAH9YdFks9dM22tElbaQXKKAGb9/o+wYAQAjBPa2U4z6YeJ7XC6R4p/X4iR5Zkr4XivkrviHPEsuyZlEUTQ+8zJq+WXJL2Y2F1raTZ1Rdf0wIwWg0Su0nbAgiknA4fOjF68lnQiR2btvTGXNlGgUjY22volOBwEiCPpBM3SnIDyywd5rU6Pf0N8RrqOHf4yef0mZ+T8oG2AAAAABJRU5ErkJggg==";
-var hairLineImage = "iVBORw0KGgoAAAANSUhEUgAAACAAAAACCAYAAAA5Ht7JAAAAGElEQVR4nGN08gj6zzCAgGkgLWdgYGAAANwHAd+m2/TeAAAAAElFTkSuQmCC";
-var okButtonImage = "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";
 var logoImage = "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";
 const SS_BITMAP = 0x0000000E;
 const SS_NOTIFY = 0x00000100;
@@ -249,25 +246,12 @@ function pump_onMessage(msg)
         case WM_COMMAND:
             switch(msg.wparam)
             {
-                case 0xFFF6: // Title strip: press-drag starts a native move loop on the borderless card
-                    if (!this._dragm) { try { this._user32.CreateMethod('SendMessageW'); } catch (exdm) { } this._dragm = true; }
-                    if (this._dragm) { try { this._user32.SendMessageW(this._HANDLE, 0x00A1, 2, 0); } catch (exd) { } }
-                    break;
                 case 0xFFF3: // OK
-                case 0xFFF5: // Close
                     if (this.timeout != null) { clearTimeout(this.timeout); this.timeout = null; }
                     this.promise.resolve();
                     this.close();
                     break;
             }
-            break;
-        case WM_SETFOCUS:
-            // No editable controls anywhere in the Next skin: refuse focus so nothing can ever show a caret.
-            { var rg = GM.CreateVariable(4); rg.toBuffer().writeInt32LE(1); return (rg); }
-        case WM_CLOSE:
-            if (this.timeout != null) { clearTimeout(this.timeout); this.timeout = null; }
-            this.promise.resolve();
-            this.close();
             break;
         case WM_CTLCOLORSTATIC:
         case WM_CTLCOLOREDIT:
@@ -316,14 +300,12 @@ function pump_onMessage(msg)
                 if (ch != (ch | 0) || ch < SCALE(100, dpi) || ch > SCALE(4000, dpi)) ch = SCALE(248, dpi);
                 if (this.layoutCw == cw && this.layoutCh == ch) break; // Already laid out at this size
                 this.cw = cw; this.ch = ch;
-                this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [6]).then(function (HDWP)
+                this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [4]).then(function (HDWP)
                 {
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(16, this.pump.dpi), SCALE(14, this.pump.dpi), SCALE(28, this.pump.dpi), SCALE(28, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._title, 0, SCALE(52, this.pump.dpi), SCALE(17, this.pump.dpi), this.cw - SCALE(110, this.pump.dpi), SCALE(24, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._closebtn, 0, this.cw - SCALE(44, this.pump.dpi), SCALE(14, this.pump.dpi), SCALE(28, this.pump.dpi), SCALE(28, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._hair, 0, 0, SCALE(56, this.pump.dpi), this.cw, SCALE(1, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._captionHwnd, 0, SCALE(16, this.pump.dpi), SCALE(72, this.pump.dpi), this.cw - SCALE(32, this.pump.dpi), this.ch - SCALE(136, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._button, 0, SCALE(24, this.pump.dpi), this.ch - SCALE(52, this.pump.dpi), this.cw - SCALE(48, this.pump.dpi), SCALE(36, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(12, this.pump.dpi), SCALE(12, this.pump.dpi), SCALE(96, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._captionHwnd, 0, SCALE(120, this.pump.dpi), SCALE(12, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), this.ch - SCALE(75, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._username, 0, SCALE(12, this.pump.dpi), this.ch - SCALE(34, this.pump.dpi), SCALE(300, this.pump.dpi), SCALE(24, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._button, 0, this.cw - SCALE(102, this.pump.dpi), this.ch - SCALE(37, this.pump.dpi), SCALE(90, this.pump.dpi), SCALE(27, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     this.pump._addAsyncMethodCall(this.pump._user32.InvalidateRect.async, [this.pump._HANDLE, 0, 1]);
                     this.pump._addAsyncMethodCall(this.pump._user32.EndDeferWindowPos.async, [HDWP]).then(function (r)
                     {
@@ -345,7 +327,7 @@ function pump_onHwnd(h)
     this._addAsyncMethodCall(this._user32.SetClassLongPtrA.async, [h, GCLP_HCURSOR, this._ARROW]);
 
     this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('NONE', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
-        SCALE(16, this.dpi), SCALE(14, this.dpi), SCALE(28, this.dpi), SCALE(28, this.dpi), h, 0xFFF1, 0, 0).then(function (h)
+        SCALE(12, this.dpi), SCALE(12, this.dpi), SCALE(96, this.dpi), SCALE(96, this.dpi), h, 0xFFF1, 0, 0).then(function (h)
         {
             this.pump._avatar = h;
             if (this.pump.options != null && this.pump.options.bitmap != null)
@@ -353,26 +335,8 @@ function pump_onHwnd(h)
                 this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, STM_SETIMAGE, IMAGE_BITMAP, this.pump.options.bitmap.Deref()]);
             }
         }).parentPromise.pump = this;
-    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable(this.translations.Title, { wide: true }), WS_VISIBLE | WS_CHILD | SS_LEFT | SS_NOPREFIX | SS_NOTIFY,
-        SCALE(52, this.dpi), SCALE(17, this.dpi), SCALE(330, this.dpi), SCALE(24, this.dpi), h, 0xFFF6, 0, 0).then(function (h)
-        {
-            this.pump._title = h;
-            this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, WM_SETFONT, this.pump.titlefont, 1]);
-        }).parentPromise.pump = this;
-    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL | SS_NOTIFY,
-        SCALE(396, this.dpi), SCALE(14, this.dpi), SCALE(28, this.dpi), SCALE(28, this.dpi), h, 0xFFF5, 0, 0).then(function (h)
-        {
-            this.pump._closebtn = h;
-            if (this.pump.options.closebitmap != null) { this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, STM_SETIMAGE, IMAGE_BITMAP, this.pump.options.closebitmap.Deref()]); }
-        }).parentPromise.pump = this;
-    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
-        0, SCALE(56, this.dpi), SCALE(440, this.dpi), SCALE(1, this.dpi), h, 0xFFF7, 0, 0).then(function (h)
-        {
-            this.pump._hair = h;
-            if (this.pump.options.hairbitmap != null) { this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, STM_SETIMAGE, IMAGE_BITMAP, this.pump.options.hairbitmap.Deref()]); }
-        }).parentPromise.pump = this;
     this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable(this.translations.Caption, { wide: true }), WS_VISIBLE | WS_CHILD | SS_LEFT,
-        SCALE(16, this.dpi), SCALE(72, this.dpi), SCALE(408, this.dpi), SCALE(132, this.dpi), h, 0xFFF4, 0, 0).then(function (h)
+        SCALE(120, this.dpi), SCALE(12, this.dpi), SCALE(305, this.dpi), SCALE(150, this.dpi), h, 0xFFF4, 0, 0).then(function (h)
         {
             this.pump._captionHwnd = h;
             this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, WM_SETFONT, this.pump.font, 1]);
@@ -381,27 +345,19 @@ function pump_onHwnd(h)
                 this.pump._addAsyncMethodCall(this.pump._user32.SetWindowTextW.async, [h, GM.CreateVariable(this.pump.messages.join('\r\n'), { wide: true })]);
             }
         }).parentPromise.pump = this;
-    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL | SS_NOTIFY,
-        SCALE(24, this.dpi), SCALE(208, this.dpi), SCALE(392, this.dpi), SCALE(36, this.dpi), h, 0xFFF3, 0, 0).then(function (h)
+    this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable(this.username, { wide: true }), WS_VISIBLE | WS_CHILD | SS_LEFT,
+        SCALE(12, this.dpi), SCALE(195, this.dpi), SCALE(300, this.dpi), SCALE(24, this.dpi), h, 0xFFF2, 0, 0).then(function (h)
+        {
+            this.pump._username = h;
+            this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, WM_SETFONT, this.pump.font, 1]);
+        }).parentPromise.pump = this;
+    this._addCreateWindowEx(0, GM.CreateVariable('BUTTON', { wide: true }), GM.CreateVariable(this.translations.OK, { wide: true }), WS_TABSTOP | WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
+        SCALE(338, this.dpi), SCALE(193, this.dpi), SCALE(90, this.dpi), SCALE(27, this.dpi), h, 0xFFF3, 0, 0).then(function (h)
         {
             this.pump._button = h;
-            if (this.pump.options.okbitmap != null) { this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, STM_SETIMAGE, IMAGE_BITMAP, this.pump.options.okbitmap.Deref()]); }
+            this.pump._addAsyncMethodCall(this.pump._user32.SendMessageW.async, [h, WM_SETFONT, this.pump.buttonfont, 1]);
         }).parentPromise.pump = this;
 }
-function makeBitmap(b64str, bgcolor)
-{
-    var raw = Buffer.from(b64str, 'base64');
-    var nbuff = GM.CreateVariable(raw.length);
-    raw.copy(nbuff.toBuffer());
-    var istream = SHM.SHCreateMemStream(nbuff, raw.length);
-    var pimage = GM.CreatePointer();
-    var hbitmap = GM.CreatePointer();
-    gdip.GdipCreateBitmapFromStream(istream, pimage);
-    if (pimage == null || pimage.Val == 0) return null;
-    gdip.GdipCreateHBITMAPFromBitmap(pimage.Deref(), hbitmap, bgcolor);
-    return hbitmap;
-}
-
 function createLocal(title, caption, username, options)
 {
     if (options == null) { options = {}; }
@@ -428,7 +384,7 @@ function createLocal(title, caption, username, options)
     {
         window:
         {
-            winstyles: MessagePump.WindowStyles.WS_VISIBLE | MessagePump.WindowStyles.WS_POPUP,
+            winstyles: MessagePump.WindowStyles.WS_VISIBLE | MessagePump.WindowStyles.WS_CAPTION | MessagePump.WindowStyles.WS_SYSMENU,
             x: 300, y: 300, left: 0, right: 300, width: 580, height: 295, title: title, background: options.background
         },
     };
@@ -479,20 +435,6 @@ function createLocal(title, caption, username, options)
     ret.pump.options = options;
     ret.pump.font = ret.pump._gdi32.CreateFontW(SCALE(20, ret.pump.dpi), 0, 0, 0, FW_DONTCARE, 0, 0, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, GM.CreateVariable(options.font, { wide: true }));
     ret.pump.buttonfont = ret.pump._gdi32.CreateFontW(SCALE(15, ret.pump.dpi), 0, 0, 0, FW_DONTCARE, 0, 0, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, GM.CreateVariable(options.font, { wide: true }));
-    ret.pump.titlefont = ret.pump._gdi32.CreateFontW(SCALE(15, ret.pump.dpi), 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_SWISS, GM.CreateVariable(options.font, { wide: true }));
-    try
-    {
-        if (!options.startupdone)
-        {
-            startupinput.toBuffer().writeUInt32LE(1);
-            gdip.GdiplusStartup(ret.gdipToken, startupinput, 0);
-            options.startupdone = true;
-        }
-        options.closebitmap = makeBitmap(closeIconImage, options.background);
-        options.hairbitmap = makeBitmap(hairLineImage, options.background);
-        options.okbitmap = makeBitmap(okButtonImage, options.background);
-    }
-    catch (exbm) { }
 
     if (options.b64Image)
     {

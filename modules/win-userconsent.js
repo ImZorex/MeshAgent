@@ -350,13 +350,13 @@ function pump_onMessage(msg)
                 this.cw = cw; this.ch = ch;
                 this._addAsyncMethodCall(this._user32.BeginDeferWindowPos.async, [7]).then(function (HDWP)
                 {
-                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(10, this.pump.dpi), SCALE(24, this.pump.dpi), SCALE(192, this.pump.dpi), SCALE(192, this.pump.dpi), SWP_NOZORDER);
-                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._caption, 0, SCALE(214, this.pump.dpi), SCALE(24, this.pump.dpi), this.cw - SCALE(234, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    if (this.pump._checkbox != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._checkbox, 0, SCALE(214, this.pump.dpi), SCALE(140, this.pump.dpi), this.cw - SCALE(234, this.pump.dpi), SCALE(60, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    if (this.pump._link != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._link, 0, SCALE(214, this.pump.dpi), SCALE(185, this.pump.dpi), this.cw - SCALE(234, this.pump.dpi), SCALE(20, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._username, 0, SCALE(15, this.pump.dpi), this.ch - SCALE(40, this.pump.dpi), SCALE(335, this.pump.dpi), SCALE(24, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._allowbutton, 0, this.cw - SCALE(190, this.pump.dpi), this.ch - SCALE(44, this.pump.dpi), SCALE(88, this.pump.dpi), SCALE(26, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
-                    this.pump._user32.DeferWindowPos(HDWP, this.pump._denybutton, 0, this.cw - SCALE(98, this.pump.dpi), this.ch - SCALE(44, this.pump.dpi), SCALE(88, this.pump.dpi), SCALE(26, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._avatar, 0, SCALE(12, this.pump.dpi), SCALE(12, this.pump.dpi), SCALE(96, this.pump.dpi), SCALE(96, this.pump.dpi), SWP_NOZORDER);
+                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._caption, 0, SCALE(120, this.pump.dpi), SCALE(12, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), SCALE(80, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    if (this.pump._checkbox != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._checkbox, 0, SCALE(120, this.pump.dpi), SCALE(98, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), SCALE(52, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    if (this.pump._link != null) HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._link, 0, SCALE(120, this.pump.dpi), SCALE(152, this.pump.dpi), this.cw - SCALE(135, this.pump.dpi), SCALE(20, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._username, 0, SCALE(12, this.pump.dpi), this.ch - SCALE(34, this.pump.dpi), SCALE(300, this.pump.dpi), SCALE(24, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    HDWP = this.pump._user32.DeferWindowPos(HDWP, this.pump._allowbutton, 0, this.cw - SCALE(198, this.pump.dpi), this.ch - SCALE(40, this.pump.dpi), SCALE(88, this.pump.dpi), SCALE(26, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
+                    this.pump._user32.DeferWindowPos(HDWP, this.pump._denybutton, 0, this.cw - SCALE(102, this.pump.dpi), this.ch - SCALE(40, this.pump.dpi), SCALE(88, this.pump.dpi), SCALE(26, this.pump.dpi), SWP_NOZORDER | SWP_SHOWWINDOW);
                     this.pump._addAsyncMethodCall(this.pump._user32.InvalidateRect.async, [this.pump._HANDLE, 0, 0]);
                     this.pump._addAsyncMethodCall(this.pump._user32.EndDeferWindowPos.async, [HDWP]).then(function (r)
                     {
@@ -445,10 +445,10 @@ function pump_onHwnd(h)
             }).parentPromise.pump = this;
     }
         this._addCreateWindowEx(0, GM.CreateVariable('STATIC', { wide: true }), GM.CreateVariable('NONE', { wide: true }), WS_VISIBLE | WS_CHILD | SS_BITMAP | SS_REALSIZECONTROL,
-        SCALE(10, this.dpi),         // x position 
-        SCALE(24, this.dpi),         // y position 
-        SCALE(192, this.dpi),        // Width
-        SCALE(192, this.dpi),        // Height
+        SCALE(12, this.dpi),         // x position 
+        SCALE(12, this.dpi),         // y position 
+        SCALE(96, this.dpi),        // Width
+        SCALE(96, this.dpi),        // Height
         h,          // Parent window
         0xFFF1,     // Child ID
         0,
@@ -518,7 +518,7 @@ function createLocal(title, caption, username, options)
         window:
         {
             winstyles: MessagePump.WindowStyles.WS_VISIBLE | MessagePump.WindowStyles.WS_CAPTION | MessagePump.WindowStyles.WS_SYSMENU,
-            x: 300, y: 300, left: 0, right: 300, width: 580, height: 295, title: title, background: options.background, dpi: 96
+            x: 300, y: 300, left: 0, right: 300, width: 440, height: 260, title: title, background: options.background, dpi: 96
         },
     };
     if (sh != null)
@@ -534,8 +534,8 @@ function createLocal(title, caption, username, options)
         }
 
         console.info1('DPI of Primary Display is: ' + ret.opt.window.dpi);
-        ret.opt.window.width = SCALE(580, ret.opt.window.dpi);
-        ret.opt.window.height = SCALE(295, ret.opt.window.dpi);
+        ret.opt.window.width = SCALE(440, ret.opt.window.dpi);
+        ret.opt.window.height = SCALE(260, ret.opt.window.dpi);
     }
     var rect = GM.CreateVariable(16);
     var startupinput = require('_GenericMarshal').CreateVariable(24);
