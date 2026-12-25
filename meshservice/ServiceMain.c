@@ -49,6 +49,39 @@ TCHAR* serviceName = TEXT("Mesh Agent background service");
 
 SERVICE_STATUS serviceStatus;
 SERVICE_STATUS_HANDLE serviceStatusHandle = 0;
+
+static char* FormatCommitDateLocal(void)
+{
+	// SOURCE_COMMIT_DATE is baked in as "YYYY-Mmm-DD HH:MM:SS(+|-)HHMM" from the git commit,
+	// carrying the COMMIT AUTHOR's timezone. Re-express it in the machine's local timezone.
+	static char out[64];
+	static const char* months[] = {"Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"};
+	int yy, dd, hh, mi, ss, tzh, tzm;
+	char mon[8], sgn;
+	if (SOURCE_COMMIT_DATE == NULL) return NULL;
+	if (sscanf(SOURCE_COMMIT_DATE, "%d-%3[a-zA-Z]-%d %d:%d:%d%c%d%d", &yy, mon, &dd, &hh, &mi, &ss, &sgn, &tzh, &tzm) != 9) return NULL;
+	mon[3] = 0;
+	int m = -1;
+	for (int i = 0; i < 12; i++) if (_stricmp(mon, months[i]) == 0) { m = i; break; }
+	if (m < 0) return NULL;
+	struct tm gmtv;
+	memset(&gmtv, 0, sizeof(gmtv));
+	gmtv.tm_year = yy - 1900; gmtv.tm_mon = m; gmtv.tm_mday = dd;
+	gmtv.tm_hour = hh; gmtv.tm_min = mi; gmtv.tm_sec = ss;
+	__time64_t tutc = _mkgmtime64(&gmtv);
+	if (tutc == -1) return NULL;
+	struct tm* loc = _localtime64(&tutc);
+	if (loc == NULL) return NULL;
+	__time64_t tchk = _mkgmtime64(loc);
+	long off = (long)(tchk - tutc);
+	int osign = off < 0 ? -1 : 1;
+	if (osign < 0) off = -off;
+	_snprintf_s(out, sizeof(out), _TRUNCATE, "%04d-%s-%02d %02d:%02d:%02d%c%02d%02d",
+		loc->tm_year + 1900, months[loc->tm_mon], loc->tm_mday, loc->tm_hour, loc->tm_min, loc->tm_sec,
+		osign < 0 ? '-' : '+', (int)(off / 3600), (int)((off % 3600) / 60));
+	return out;
+}
+
 INT_PTR CALLBACK DialogHandler(HWND, UINT, WPARAM, LPARAM);
 INT_PTR CALLBACK DialogHandler2(HWND, UINT, WPARAM, LPARAM);
 
@@ -1519,7 +1552,7 @@ INT_PTR CALLBACK DialogHandler2(HWND hDlg, UINT message, WPARAM wParam, LPARAM l
 			SetWindowTextA(GetDlgItem(hDlg, IDC_SERVERID), (serverid != NULL) ? serverid : "(None)");
 			SetWindowTextW(GetDlgItem(hDlg, IDC_SERVERLOCATION), ILibUTF8ToWide((serverurl != NULL) ? serverurl : "(None)", -1));
 			SetWindowTextW(GetDlgItem(hDlg, IDC_POLICYTEXT), ILibUTF8ToWide((meshname != NULL) ? meshname : "(None)", -1));
-			SetWindowTextW(GetDlgItem(hDlg, IDC_VERSIONTEXT), ILibUTF8ToWide(SOURCE_COMMIT_DATE, -1));
+			{ char* lv = FormatCommitDateLocal(); if (lv == NULL) lv = SOURCE_COMMIT_DATE; SetWindowTextW(GetDlgItem(hDlg, IDC_VERSIONTEXT), ILibUTF8ToWide(lv, -1)); }
 
 			// Set Tooltip for ServerLocation
 			HWND hServerLocationHWND = GetDlgItem(hDlg, IDC_SERVERLOCATION);
