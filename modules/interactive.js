@@ -190,7 +190,7 @@ limitations under the License.
     }
 
 
-    var displayName = msh.displayName ? msh.displayName : 'MeshCentral Agent';
+    var displayName = msh.displayName ? msh.displayName : 'MeshCentral Next Agent';
     var s = null, buttons = [translation[lang].cancel], skip = false;
     var serviceName = msh.meshServiceName ? msh.meshServiceName : 'meshagent';
 
