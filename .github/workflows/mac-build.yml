@@ -15,8 +15,14 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v7.0.0
+      - name: Toolchain diagnostics
+        run: |
+          sw_vers
+          xcode-select -p
+          clang --version | head -1
+          echo "runner: $(uname -m)"
       - name: Build meshagent (arm64, KVM enabled)
-        run: make -j4 macos ARCHID=29
+        run: script -q /dev/null make -j4 macos ARCHID=29
       - name: Upload artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
@@ -30,8 +36,14 @@ jobs:
     steps:
       - name: Check out repository code
         uses: actions/checkout@v7.0.0
+      - name: Toolchain diagnostics
+        run: |
+          sw_vers
+          xcode-select -p
+          clang --version | head -1
+          echo "runner: $(uname -m)"
       - name: Build meshagent (x86_64, KVM enabled)
-        run: make -j4 macos ARCHID=16
+        run: script -q /dev/null make -j4 macos ARCHID=16
       - name: Upload artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
