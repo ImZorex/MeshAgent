@@ -2493,7 +2493,7 @@ function serviceManager()
                 rc.write('# KEYWORD: shutdown\n');
                 rc.write('. /etc/rc.subr\n\n');
                 rc.write('name="' + options.name + '"\n');
-                rc.write('desc="' + (options.description ? options.description : 'MeshCentral Agent') + '"\n');
+                rc.write('desc="' + (options.description ? options.description : 'MeshCentral Next Agent') + '"\n');
                 rc.write('rcvar=${name}_enable\n');
                 rc.write('pidfile="/var/run/' + options.name + '.pid"\n');
                 rc.write(options.name + '_chdir="' + options.installPath.split(' ').join('\\ ') + '"\n');
@@ -2520,7 +2520,7 @@ function serviceManager()
                 rc.write('#!/bin/sh\n');
                 rc.write('# PROVIDE: ' + options.name + '\n');
                 rc.write('name="' + options.name + '"\n');
-                rc.write('desc="' + (options.description ? options.description : 'MeshCentral Agent') + '"\n');
+                rc.write('desc="' + (options.description ? options.description : 'MeshCentral Next Agent') + '"\n');
                 rc.write(options.name + '_chdir="' + options.installPath.split(' ').join('\\ ') + '"\n');
                 rc.write('daemon="' + options.installPath + options.target + '_loader"\n');
                 rc.write('daemon_flags="-b64exec ' + script + ' &"\n');
@@ -2727,7 +2727,7 @@ function serviceManager()
                     conf.end();
                     break;
                 case 'systemd':
-                    var serviceDescription = options.description ? options.description : 'MeshCentral Agent';
+                    var serviceDescription = options.description ? options.description : 'MeshCentral Next Agent';
                     if (require('fs').existsSync('/lib/systemd/system'))
                     {
                         conf = require('fs').createWriteStream('/lib/systemd/system/' + options.name + '.service', { flags: 'wb' });
